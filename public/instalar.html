@@ -42,7 +42,7 @@ Si usáis PIN, vuelve a escribirlo una vez en Ajustes: la app instalada cuenta c
   fetch('api/info', {cache: 'no-store'}).then(r => r.json()).then(j => {
     const u = document.getElementById('url'), a = document.getElementById('ir');
     if (j.https && /^https:\/\//.test(j.https)) { u.textContent = j.https; a.href = j.https; a.hidden = false; }
-    else u.textContent = 'El servidor todavía no tiene HTTPS. Vuelve a ejecutar install.sh en el LXC.';
+    else u.textContent = 'El servidor todavía no tiene HTTPS. Revisa TLS_IPS en el stack y vuelve a desplegarlo.';
   }).catch(() => { document.getElementById('url').textContent = 'No se pudo contactar con el servidor.'; });
 }
 </script></body></html>
