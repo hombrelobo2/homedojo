@@ -1,0 +1,28 @@
+# Stack de Portainer para Home Dojo.
+# En Portainer: Stacks → Add stack → Repository
+#   URL: https://github.com/hombrelobo2/homedojo
+#   Compose path: docker-compose.yml
+# y rellena las variables de abajo en "Environment variables".
+services:
+  homedojo:
+    build: .
+    image: homedojo:latest
+    container_name: homedojo
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+      - "${HTTPS_PORT:-8443}:8443"
+    environment:
+      # PIN de padres (vacío = cualquiera puede editar)
+      APP_PIN: "${APP_PIN:-}"
+      # IP privada del host Docker por la que entráis en casa (ej. 192.168.1.20).
+      # Va dentro del certificado HTTPS: sin ella la app instalada no abre.
+      TLS_IPS: "${TLS_IPS:-}"
+      # Nombres locales extra para el certificado (opcional, ej. dojo.lan)
+      TLS_NAMES: "${TLS_NAMES:-}"
+      # Puerto HTTPS que ven los móviles (el publicado arriba)
+      PUBLIC_TLS_PORT: "${HTTPS_PORT:-8443}"
+      TZ: "${TZ:-Europe/Madrid}"
+    volumes:
+      # Datos (state.json, backups y certificados). Cambia la ruta si quieres.
+      - "${DATA_PATH:-/opt/homedojo/data}:/data"

@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Home Dojo",
+  "short_name": "Home Dojo",
+  "description": "Puntos, premios y monstruitos para los niños de casa",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF3D6",
+  "theme_color": "#FFC233",
+  "categories": ["education", "kids", "lifestyle"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Dar puntos", "short_name": "Tablero", "url": "./#tablero", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Canjear premios", "short_name": "Premios", "url": "./#premios", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Historial", "short_name": "Historial", "url": "./#historial", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ],
+  "screenshots": [
+    {"src": "captura-movil.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Tablero de puntos"},
+    {"src": "captura-premios.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Premios de cada niño"},
+    {"src": "captura-tablet.png", "sizes": "2000x1200", "type": "image/png", "form_factor": "wide", "label": "Tablero en la tablet"}
+  ]
+}
