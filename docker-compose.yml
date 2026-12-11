@@ -17,7 +17,7 @@ services:
       APP_PIN: "${APP_PIN:-}"
       # IP privada del host Docker por la que entráis en casa (ej. 192.168.1.20).
       # Va dentro del certificado HTTPS: sin ella la app instalada no abre.
-      TLS_IPS: "${TLS_IPS:-}"
+      TLS_IPS: "${TLS_IPS:-192.168.1.5}"
       # Nombres locales extra para el certificado (opcional, ej. dojo.lan)
       TLS_NAMES: "${TLS_NAMES:-}"
       # Puerto HTTPS que ven los móviles (el publicado arriba)

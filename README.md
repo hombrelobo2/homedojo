@@ -22,7 +22,7 @@ En **Environment variables** añade:
 
 | Variable | Ejemplo | Para qué |
 |---|---|---|
-| `TLS_IPS` | `192.168.1.20` | **IP del host Docker** en tu red. Va dentro del certificado HTTPS; sin ella la app instalada no abre. Puedes poner varias separadas por espacios. |
+| `TLS_IPS` | `192.168.1.5` | **IP del host Docker** en tu red (por defecto `192.168.1.5`). Va dentro del certificado HTTPS; sin ella la app instalada no abre. Puedes poner varias separadas por espacios. |
 | `APP_PIN` | `4821` | PIN de padres. Vacío = cualquier dispositivo puede editar. |
 | `DATA_PATH` | `/opt/homedojo/data` | Carpeta del host donde se guardan los datos (este es el valor por defecto). |
 | `HTTP_PORT` / `HTTPS_PORT` | `8080` / `8443` | Puertos publicados (por defecto 8080 y 8443). |
