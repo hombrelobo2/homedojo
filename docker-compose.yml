@@ -1,12 +1,10 @@
 # Stack de Portainer para Home Dojo.
-# En Portainer: Stacks → Add stack → Repository
-#   URL: https://github.com/hombrelobo2/homedojo
-#   Compose path: docker-compose.yml
+# En Portainer: Stacks → Add stack → Web editor, pega este archivo
 # y rellena las variables de abajo en "Environment variables".
+# La imagen la construye GitHub Actions en cada cambio de main.
 services:
   homedojo:
-    build: .
-    image: homedojo:latest
+    image: ghcr.io/hombrelobo2/homedojo:latest
     container_name: homedojo
     restart: unless-stopped
     ports:

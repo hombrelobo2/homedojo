@@ -9,14 +9,7 @@ Tablero de puntos estilo ClassDojo para usar en casa: un monstruito por niño, p
 
 ## 1. Desplegar en Portainer
 
-**Stacks → Add stack → Repository**
-
-| Campo | Valor |
-|---|---|
-| Name | `homedojo` |
-| Repository URL | `https://github.com/hombrelobo2/homedojo` |
-| Repository reference | `refs/heads/main` |
-| Compose path | `docker-compose.yml` |
+**Stacks → Add stack → Web editor**, ponle de nombre `homedojo` y pega el contenido de [`docker-compose.yml`](docker-compose.yml). La imagen (`ghcr.io/hombrelobo2/homedojo:latest`) la construye GitHub Actions en cada cambio, así que Portainer solo la descarga.
 
 En **Environment variables** añade:
 
@@ -28,7 +21,7 @@ En **Environment variables** añade:
 | `HTTP_PORT` / `HTTPS_PORT` | `8080` / `8443` | Puertos publicados (por defecto 8080 y 8443). |
 | `TLS_NAMES` | `dojo.lan` | Opcional: nombres locales extra para el certificado (solo `.local`, `.lan`, `.home`, `.home.arpa` o `.internal`). |
 
-**Deploy the stack.** Portainer construye la imagen desde el repo. Para actualizar tras un cambio en GitHub: en el stack, **Pull and redeploy** (marca *Re-pull image and redeploy*). Los datos, el PIN y el certificado no se tocan.
+**Deploy the stack.** Para actualizar tras un cambio en GitHub: en el stack, **Update the stack** con *Re-pull image and redeploy* activado. Los datos, el PIN y el certificado no se tocan.
 
 Direcciones:
 
@@ -69,5 +62,6 @@ Sobre el certificado:
 ## Probar en local
 
 ```sh
-docker compose up --build        # o: DATA_DIR=./data python3 server.py
+docker build -t homedojo . && docker run -p 8080:8080 -p 8443:8443 -v ./data:/data homedojo
+# o sin Docker: DATA_DIR=./data python3 server.py
 ```
