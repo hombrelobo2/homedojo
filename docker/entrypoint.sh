@@ -4,7 +4,7 @@
 set -eu
 export DATA_DIR="${DATA_DIR:-/data}"
 mkdir -p "$DATA_DIR/backups"
-# Datos traídos del LXC u otra máquina: que sean del usuario de la app
+# Datos traídos de otra instalación: que sean del usuario de la app
 chown -R dojo:dojo "$DATA_DIR"
 sh /app/docker/certificados.sh || [ $? = 10 ]
 

@@ -5,7 +5,7 @@ Tablero de puntos estilo ClassDojo para usar en casa: un monstruito por niño, p
 - Servidor: un único `server.py` con la biblioteca estándar de Python 3 (sin `pip`, sin base de datos).
 - Datos: `state.json` + copia diaria en `backups/` (se guardan 30 días) + certificados en `tls/`, todo en el volumen `/data`.
 - Cliente: app instalable en Android desde Chrome (PWA), con HTTPS propio para la red de casa. Funciona sin conexión y sincroniza al volver.
-- Pensada para la red de casa: no la publiques en Internet.
+- Solo para la red de casa.
 
 ## 1. Desplegar en Portainer
 
@@ -38,32 +38,9 @@ Direcciones:
 | `https://IP:8443` | La app instalada (HTTPS con el certificado de casa) |
 | `http://IP:8080/instalar.html` | Guía paso a paso para instalarla en cada móvil |
 
-## 2. Traer los datos desde el LXC 114
+## 2. Datos existentes
 
-Así se conservan puntos, premios, historial **y el certificado** (los móviles no tienen que volver a instalarlo).
-
-En el LXC 114:
-
-```sh
-systemctl stop puntos-casa
-tar czf /root/homedojo-datos.tgz -C /var/lib/puntos-casa .
-grep APP_PIN /etc/default/puntos-casa     # apunta el PIN para Portainer
-```
-
-Copia `homedojo-datos.tgz` al host Docker (WinSCP) y allí, **antes de desplegar el stack**:
-
-```sh
-mkdir -p /opt/homedojo/data
-tar xzf homedojo-datos.tgz -C /opt/homedojo/data
-```
-
-Despliega el stack. El contenedor ajusta los permisos solo. Cuando compruebes que funciona, apaga la versión del LXC (CestaOLA sigue igual):
-
-```sh
-systemctl disable --now puntos-casa puntos-casa-cert.timer
-```
-
-Si el host Docker tiene una IP distinta de `192.168.1.14`, la app instalada en los móviles apunta a la dirección antigua: bórrala, abre `https://IP-NUEVA:8443` en Chrome, **Instalar aplicación** y vuelve a escribir el PIN. El certificado de CA ya instalado sirve igual.
+Si ya tienes datos de otra instalación (`state.json`, `backups/` y `tls/`), cópialos en `DATA_PATH` antes de desplegar. Al conservar `tls/`, los móviles no tienen que volver a instalar el certificado.
 
 ## 3. Instalarla como app en Android (solo en casa)
 

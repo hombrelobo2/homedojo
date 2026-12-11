@@ -1,7 +1,7 @@
 #!/bin/sh
 # Crea la CA local de Home Dojo y el certificado HTTPS del servidor (versión Docker).
 #  - La CA se crea una sola vez (es lo que se instala en los móviles) y se guarda
-#    en DATA_DIR/tls. Si traes la carpeta tls del LXC, se reutiliza y los móviles
+#    en DATA_DIR/tls. Si traes una carpeta tls existente, se reutiliza y los móviles
 #    no tienen que instalar nada nuevo.
 #  - La CA está limitada: solo puede firmar IP privadas y nombres locales
 #    (.local, .lan, .home, .home.arpa, .internal), así que aunque alguien se
