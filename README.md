@@ -23,6 +23,8 @@ En **Environment variables** añade:
 
 **Deploy the stack.** Para actualizar tras un cambio en GitHub: en el stack, **Update the stack** con *Re-pull image and redeploy* activado. Los datos, el PIN y el certificado no se tocan.
 
+Cada imagen se publica también con el hash del commit. Si una versión sale mal, cambia `:latest` en el compose por `:<hash del commit bueno>` y redespliega.
+
 Direcciones:
 
 | Dirección | Para qué |
